@@ -15,16 +15,22 @@ def _get_type(row: dict) -> str | None:
     length = row["DlzkaStudiaKod"]
     odbor = row["OdborVzdelaniaSKOV"]
 
-    if "gymnázium" in odbor:
+    je_gymnazium = "gymnázium" in odbor
+    je_zakladna = (
+        stupen == "primárne vzdelanie" and "prípravný" not in odbor
+    ) or "základná škola" in odbor
+    je_stredna = "stredné" in stupen
+
+    if je_gymnazium:
         type = "gym"
-    elif stupen == "primárne vzdelanie" or "základná škola" in odbor:
+    elif je_zakladna:
         type = "zs"
-    elif "stredné" in stupen:
+    elif je_stredna:
         type = "ss"
 
     if type:
         if length:
-            return f"{type}:{int(length)/10:.0f}"
+            return f"{type}:{int(length) / 10:.0f}"
         return type
 
 
