@@ -26,6 +26,8 @@ SchoolDict = dict[str, School]
 def make_address(raw_data: dict[str, str]) -> str:
     street = raw_data["Ulica"].strip()
     number = raw_data["OrientacneCislo"].strip()
+    if street and not number:
+        number = raw_data["SupisneCislo"].strip()
     city = raw_data["Obec"].strip()
 
     first_part = f"{street} {number}".strip()
