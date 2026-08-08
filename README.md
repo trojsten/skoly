@@ -17,7 +17,7 @@ Výsledkom je zoznam škôl s názvom, skráteným názvom[^1], adresou a druhom
 Názvy škôl upravujeme ručne, približné pravidlá toho, čo z názvov odstráňujeme:
 
 - elokované pracoviská
-- vyučovací jazyk
+- vyučovací jazyk (pokiaľ to nie je naozaj jediná vec, v ktorej sa líši od inej školy)
 - cudzojazyčné preklady názvov
 - "ako súčasť..."
 
