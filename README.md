@@ -67,13 +67,11 @@ V projekte sa používajú rôzne reprezentácie, ktoré reprezentujú rôzne ko
 ```shell
 uv run cli.py update-types
 uv run cli.py update-schools
+uv run cli.py update-programmes
 
 # teraz možno aktualizovať data/schools.csv
 # our_name, our_short pre nové / premenované školy
-
-uv run cli.py update-programmes
-
-# teraz si môžeme skontrolovať bežné chyby v dátach
+# a tiež si môžeme nechať nájsť bežné chyby v dátach
 uv run cli.py check
 
 uv run cli.py finalize

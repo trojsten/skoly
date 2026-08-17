@@ -36,6 +36,24 @@ def check():
                 "%s: leading/trailing space in '%s'", school.eduid, school.name
             )
 
+        for word in ("Skola", "skola"):
+            if word in school.name:
+                ok = False
+                logger.warning(
+                    "%s: potential hungarian word '%s' in '%s'",
+                    school.eduid,
+                    word,
+                    school.name,
+                )
+
+        if school.official_name == school.our_name:
+            ok = False
+            logger.warning(
+                "%s: our name is same as official name '%s'",
+                school.eduid,
+                school.name,
+            )
+
         for suffix in (
             "ako org.",
             "ako sucast",
