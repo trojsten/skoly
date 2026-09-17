@@ -63,6 +63,7 @@ def shorten(src: str) -> str:
 def generate_unique_shorts(
     strings: Sequence[tuple[str, str, str]],
     composed_words_max_length: int = 5,
+    composed_total_min_length: int = 0,
     words_filter: Callable[list[str], bool] = lambda w: True,
     allow_omitting_digits: bool = True,
 ) -> list[str]:
@@ -127,6 +128,8 @@ def generate_unique_shorts(
                         )
 
                 for lengths in itertools.product(*lengths_options):
+                    if sum(lengths) < composed_total_min_length:
+                        continue
                     composed = "".join(w[:l] for w, l in zip(active_words, lengths))
 
                     result.add(Candidate(self.prefix, composed, self.suffix, self.i))

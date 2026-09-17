@@ -116,10 +116,12 @@ def merge(ours: SchoolDict, official: SchoolDict) -> SchoolDict:
     return merged
 
 
-def generate_short_names(data: SchoolDict, places: dict[str, str]) -> SchoolDict:
+def generate_short_names(
+    data: SchoolDict, places: dict[str, str], force_regenerate_schools: bool = False
+) -> SchoolDict:
     strings: list[tuple[str, str, str]] = []
     for school in data.values():
-        if school.our_short:
+        if school.our_short and not force_regenerate_schools:
             continue
 
         strings.append((
