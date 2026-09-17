@@ -10,14 +10,14 @@ Naším cieľom je vyrobiť a udržiavať databázu škôl pre potreby Trojstenu
 databázy neobsahujú kvalitné dáta - napríklad gymnázium ŠpMNDaG má názov "Elokované pracovisko ako súčasť Školy pre
 mimoriadne nadané deti a GYMNÁZIUM", čo je možno ich oficiálny názov, ale pre naše potreby je to nepoužiteľné.
 
-Výsledkom je zoznam škôl s názvom, skráteným názvom[^1], adresou a druhom školy.
+Výsledkom je zoznam škôl s názvom, skráteným názvom, adresou a druhom školy.
 
 ## Pravidlá úpravy názvov
 
 Názvy škôl upravujeme ručne, približné pravidlá toho, čo z názvov odstráňujeme:
 
 - elokované pracoviská
-- vyučovací jazyk
+- vyučovací jazyk[^1]
 - cudzojazyčné preklady názvov
 - "ako súčasť..."
 
@@ -29,6 +29,14 @@ Príklad:
 - "Elokované pracovisko ako súčasť Základnej školy" → "Základná škola"
 
 Zároveň sa snažíme upratať medzery a iné náhodné preklepy v oficiálnych dátach.
+
+## Skrátené názvy
+
+Skrátene názvy generujeme automaticky z názvu a adresy školy, pričom zoberieme prvé písmená každého slova v názve
+školy a skratku okresu, v ktorom sa škola nachádza.
+
+V prípade, že škol s rovnakou skratkou by bolo viac, pridávame skratke čast adresy pozostávajúcu z prvých pár
+písmen slov v adrese, kým sa skratky neodlíšia.
 
 ## Typy škôl
 
@@ -59,11 +67,13 @@ V projekte sa používajú rôzne reprezentácie, ktoré reprezentujú rôzne ko
 ```shell
 uv run cli.py update-types
 uv run cli.py update-schools
+uv run cli.py update-programmes
+
 # teraz možno aktualizovať data/schools.csv
 # our_name, our_short pre nové / premenované školy
+# a tiež si môžeme nechať nájsť bežné chyby v dátach
+uv run cli.py check
 
-uv run cli.py update-programmes
 uv run cli.py finalize
 ```
-
-[^1]: zatiaľ používame oficiálne dáta, eventuálne budeme generovať vlastné
+[^1]: Pokiaľ to nie jediná vec, v ktorej sa líši od inej školy na rovnakej adrese
